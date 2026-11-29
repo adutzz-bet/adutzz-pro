@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080608">
+  <meta name="description" content="AdutzzMod PRO V3 futuristic development dashboard">
+  <title>AdutzzMod PRO V3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-card panel">
+      <div class="brand-mark">A<span>×</span></div>
+      <p class="eyebrow">NEW ERA // DEVELOPMENT SYSTEM</p>
+      <h1>ADUTZZMOD <span>PRO V3</span></h1>
+      <p class="muted auth-subtitle">Your workspace. Your tools. Your control.</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-auth-tab="login">LOGIN</button>
+        <button class="tab" data-auth-tab="register">REGISTER</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <label for="authUsername">Username</label>
+        <input id="authUsername" name="username" placeholder="Enter username" minlength="3" maxlength="24" required>
+        <div id="emailWrap" class="hidden">
+          <label for="authEmail">Email (optional)</label>
+          <input id="authEmail" name="email" type="email" placeholder="you@example.com">
+        </div>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" placeholder="Enter password" minlength="6" required>
+        <button id="authSubmit" class="btn btn-primary full" type="submit">ACCESS DASHBOARD <span>→</span></button>
+        <p id="authMessage" class="form-message" role="status"></p>
+      </form>
+      <p class="fine-print">DEMO AUTHENTICATION · DATA STAYS IN THIS BROWSER</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#" aria-label="AdutzzMod home"><span class="brand-icon">A<span>×</span></span><span>ADUTZZMOD<small>PRO V3</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="tools"><span>⌘</span> Tools</button>
+        <button class="nav-link" data-page="activity"><span>◷</span> Activity</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><i class="status-dot"></i><div><b>ALL SYSTEMS READY</b><small>Frontend environment</small></div></div>
+        <button id="logoutBtn" class="nav-link logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">ADUTZZMOD <span>/</span> <b id="crumb">DASHBOARD</b></div>
+        <div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span><button id="userChip" class="user-chip"><span class="avatar">A</span><span id="userLabel">Operator</span></button></div>
+      </header>
+      <div class="content">
+        <section id="page-overview" class="page active">
+          <div class="page-heading"><div><p class="eyebrow">COMMAND CENTER // OVERVIEW</p><h2>Welcome back, <span id="welcomeName">Operator</span>.</h2><p class="muted">Your development workspace is ready.</p></div><div class="date-chip" id="currentDate"></div></div>
+          <div class="stats-grid">
+            <article class="stat-card panel"><div class="stat-top"><span>WORKSPACE STATUS</span><b class="stat-icon">◈</b></div><strong class="stat-value">ONLINE</strong><small class="positive">● Running locally</small></article>
+            <article class="stat-card panel"><div class="stat-top"><span>AVAILABLE TOOLS</span><b class="stat-icon">⌘</b></div><strong class="stat-value">06</strong><small class="muted">Browser utilities</small></article>
+            <article class="stat-card panel"><div class="stat-top"><span>SESSION</span><b class="stat-icon">◷</b></div><strong class="stat-value" id="sessionTime">00:00</strong><small class="muted">Time in this session</small></article>
+          </div>
+          <div class="section-title"><div><p class="eyebrow">QUICK LAUNCH</p><h3>Choose your operation</h3></div><span class="muted small">SELECT A MODULE</span></div>
+          <div class="launch-grid">
+            <button class="launch-card panel" data-open-tool="text"><span class="launch-icon">T</span><b>Text Utility</b><small>Transform and inspect text</small><span class="launch-arrow">↗</span></button>
+            <button class="launch-card panel" data-open-tool="json"><span class="launch-icon">{ }</span><b>JSON Formatter</b><small>Format and validate JSON</small><span class="launch-arrow">↗</span></button>
+            <button class="launch-card panel" data-open-tool="base64"><span class="launch-icon">⇄</span><b>Base64 Utility</b><small>Encode or decode text</small><span class="launch-arrow">↗</span></button>
+            <button class="launch-card panel" data-open-tool="password"><span class="launch-icon">✳</span><b>Password Generator</b><small>Create random passwords</small><span class="launch-arrow">↗</span></button>
+          </div>
+          <div class="bottom-grid">
+            <article class="panel info-panel"><p class="eyebrow">SYSTEM MESSAGE</p><h3>Welcome to PRO V3</h3><p class="muted">A lightweight browser-based workspace built with vanilla HTML, CSS and JavaScript. No build step or external backend required.</p></article>
+            <article class="panel info-panel"><p class="eyebrow">BUILD INFORMATION</p><div class="info-row"><span>Version</span><b>3.0.0</b></div><div class="info-row"><span>Environment</span><b>Static Web</b></div><div class="info-row"><span>Storage</span><b>Browser localStorage</b></div></article>
+          </div>
+        </section>
+
+        <section id="page-tools" class="page">
+          <div class="page-heading"><div><p class="eyebrow">UTILITY MODULES</p><h2>Developer tools</h2><p class="muted">Small utilities that run directly in your browser.</p></div></div>
+          <div class="tools-layout">
+            <div class="tool-list panel">
+              <button class="tool-select active" data-tool="text"><span>T</span><span><b>Text Utility</b><small>Count, uppercase, lowercase</small></span></button>
+              <button class="tool-select" data-tool="json"><span>{ }</span><span><b>JSON Formatter</b><small>Format and validate JSON</small></span></button>
+              <button class="tool-select" data-tool="base64"><span>⇄</span><span><b>Base64 Utility</b><small>Encode and decode</small></span></button>
+              <button class="tool-select" data-tool="password"><span>✳</span><span><b>Password Generator</b><small>Generate random strings</small></span></button>
+              <button class="tool-select" data-tool="timestamp"><span>◷</span><span><b>Timestamp</b><small>Unix timestamp converter</small></span></button>
+              <button class="tool-select" data-tool="color"><span>◉</span><span><b>Color Utility</b><small>Preview HEX colors</small></span></button>
+            </div>
+            <div class="tool-workspace panel">
+              <div id="tool-text" class="tool-panel active">
+                <p class="eyebrow">TEXT UTILITY</p><h3>Text transformer</h3><label for="textInput">Input text</label><textarea id="textInput" rows="7" placeholder="Type or paste your text here..."></textarea>
+                <div class="button-row"><button class="btn btn-primary" data-text-action="upper">UPPERCASE</button><button class="btn btn-secondary" data-text-action="lower">lowercase</button><button class="btn btn-secondary" data-text-action="reverse">REVERSE</button><button class="btn btn-secondary" data-text-action="copy">COPY</button></div>
+                <div class="result-box" id="textStats">0 characters · 0 words · 0 lines</div>
+              </div>
+              <div id="tool-json" class="tool-panel">
+                <p class="eyebrow">JSON UTILITY</p><h3>JSON formatter</h3><label for="jsonInput">JSON input</label><textarea id="jsonInput" rows="8" spellcheck="false" placeholder='{"project":"AdutzzMod PRO V3","version":3}'></textarea>
+                <div class="button-row"><button id="formatJson" class="btn btn-primary">FORMAT JSON</button><button id="minifyJson" class="btn btn-secondary">MINIFY</button><button id="copyJson" class="btn btn-secondary">COPY RESULT</button></div>
+                <pre id="jsonOutput" class="result-box output" aria-live="polite">Your formatted JSON will appear here.</pre>
+              </div>
+              <div id="tool-base64" class="tool-panel">
+                <p class="eyebrow">BASE64 UTILITY</p><h3>Encode / decode</h3><label for="baseInput">Text input</label><textarea id="baseInput" rows="6" placeholder="Enter text..."></textarea><div class="button-row"><button id="baseEncode" class="btn btn-primary">ENCODE</button><button id="baseDecode" class="btn btn-secondary">DECODE</button><button id="baseCopy" class="btn btn-secondary">COPY</button></div><pre id="baseOutput" class="result-box output">Result will appear here.</pre>
+              </div>
+              <div id="tool-password" class="tool-panel">
+                <p class="eyebrow">PASSWORD GENERATOR</p><h3>Generate a password</h3><label for="passLength">Length: <b id="passLengthLabel">20</b></label><input id="passLength" type="range" min="8" max="64" value="20"><div class="check-row"><label><input id="passUpper" type="checkbox" checked> Uppercase</label><label><input id="passLower" type="checkbox" checked> Lowercase</label><label><input id="passNumbers" type="checkbox" checked> Numbers</label><label><input id="passSymbols" type="checkbox" checked> Symbols</label></div><button id="generatePassword" class="btn btn-primary">GENERATE PASSWORD</button><div class="result-box password-result"><code id="passwordOutput">Click generate to create a password.</code><button id="copyPassword" class="btn btn-secondary">COPY</button></div><p class="muted small">Generated locally in your browser. This tool does not save generated passwords.</p>
+              </div>
+              <div id="tool-timestamp" class="tool-panel">
+                <p class="eyebrow">TIME UTILITY</p><h3>Unix timestamp</h3><div class="result-box"><small class="muted">CURRENT UNIX TIMESTAMP</small><h2 id="unixNow">—</h2><p id="isoNow" class="muted"></p></div><label for="timestampInput">Convert timestamp (seconds)</label><input id="timestampInput" type="number" placeholder="e.g. 1730000000"><button id="convertTimestamp" class="btn btn-primary">CONVERT TO DATE</button><pre id="timestampOutput" class="result-box output">Converted date will appear here.</pre>
+              </div>
+              <div id="tool-color" class="tool-panel">
+                <p class="eyebrow">COLOR UTILITY</p><h3>HEX color preview</h3><label for="colorInput">HEX value</label><input id="colorInput" value="#ff263b" placeholder="#ff263b"><div id="colorPreview" class="color-preview"></div><div class="result-box" id="colorValue">#FF263B</div><button id="copyColor" class="btn btn-secondary">COPY HEX</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-activity" class="page">
+          <div class="page-heading"><div><p class="eyebrow">LOCAL SESSION LOG</p><h2>Activity</h2><p class="muted">Recent actions recorded in this browser.</p></div><button id="clearActivity" class="btn btn-secondary">CLEAR LOG</button></div>
+          <div class="panel activity-panel"><div id="activityList" class="activity-list"></div></div>
+        </section>
+
+        <section id="page-settings" class="page">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2><p class="muted">Customize your local workspace.</p></div></div>
+          <div class="settings-grid">
+            <article class="panel setting-card"><p class="eyebrow">APPEARANCE</p><h3>Accent color</h3><p class="muted small">Choose the interface highlight color.</p><div class="swatches"><button class="swatch red selected" data-accent="#ff263b" aria-label="Red"></button><button class="swatch pink" data-accent="#ff3d8b" aria-label="Pink"></button><button class="swatch orange" data-accent="#ff7138" aria-label="Orange"></button><button class="swatch violet" data-accent="#a855f7" aria-label="Violet"></button></div></article>
+            <article class="panel setting-card"><p class="eyebrow">WORKSPACE</p><h3>Display preferences</h3><label class="toggle-row">Compact interface <input id="compactToggle" type="checkbox"><span class="toggle"></span></label><label class="toggle-row">Reduce animations <input id="motionToggle" type="checkbox"><span class="toggle"></span></label></article>
+            <article class="panel setting-card"><p class="eyebrow">ACCOUNT</p><h3 id="settingsUser">Current user</h3><p class="muted small">This is a local demo profile stored in this browser only.</p><button id="settingsLogout" class="btn btn-secondary">SIGN OUT</button></article>
+            <article class="panel setting-card"><p class="eyebrow">DATA</p><h3>Local workspace data</h3><p class="muted small">Clear activity history and local demo account data.</p><button id="clearData" class="btn btn-danger">CLEAR LOCAL DATA</button></article>
+          </div>
+        </section>
+        <footer class="footer"><span>ADUTZZMOD PRO V3</span><span>BUILT FOR THE NEW ERA <b>◆</b></span></footer>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
